@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lê Bảo Nhi | Góc Nhỏ Trưởng Thành</title>
+    
+    <!-- Phông chữ: Lora (Sang trọng, thanh thoát) & Nunito (Tròn trịa, nữ tính, dễ đọc) -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           THE BLOSSOM & SAGE THEME - CHO LÊ BẢO NHI
+           ========================================================================== */
+        :root {
+            /* Tone Hồng nhẹ nhàng (Base) */
+            --bg-soft: #FFF0F5; 
+            --bg-leaf: #FCE7F3; 
+            --surface-white: rgba(255, 255, 255, 0.92);
+            --bg-mint-light: #F4FAF5; /* Nền xanh mint rất nhạt cho phần lưu trữ */
+            
+            /* Bảng màu chữ (Tone xanh rêu pha nâu trầm ấm) */
+            --text-dark: #2A4B3C; /* Xanh rêu đậm */
+            --text-muted: #537562; /* Xanh rêu nhạt */
+            
+            /* Màu nhấn (Accent) */
+            --accent-green: #2A4B3C; /* Điểm nhấn chính màu rêu */
+            --accent-green-bright: #398863;
+            --accent-light: #DB7093; /* Điểm nhấn phụ màu hồng đậm đà */
+            --accent-gold: #E8A87C; 
+            
+            /* Hiệu ứng bóng đổ bồng bềnh */
+            --shadow-float: 0 15px 35px rgba(219, 112, 147, 0.08);
+            --shadow-card: 0 10px 25px rgba(0, 0, 0, 0.04);
+            --shadow-hover: 0 20px 40px rgba(42, 75, 60, 0.12);
+            
+            --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Nunito', sans-serif; 
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--bg-soft) 50%, var(--bg-leaf) 100%);
+            background-attachment: fixed;
+            color: var(--text-dark); 
+            line-height: 1.8; 
+            overflow-x: hidden;
+        }
+
+        /* HỌA TIẾT BẦU TRỜI MỜ PHÍA SAU */
+        body::before, body::after {
+            content: ''; position: fixed; border-radius: 50%; filter: blur(90px); z-index: -2; opacity: 0.6;
+        }
+        body::before {
+            width: 500px; height: 500px; background: var(--bg-leaf); top: -10%; left: -10%;
+        }
+        body::after {
+            width: 400px; height: 400px; background: #F8D7E3; bottom: -10%; right: -5%;
+        }
+
+        /* HỌA TIẾT TRANG TRÍ HOA, LÁ, CHIM */
+        .decor-item {
+            position: fixed; z-index: -1; opacity: 0.5;
+            animation: float-around 20s ease-in-out infinite alternate;
+            font-size: 28px; pointer-events: none;
+        }
+        @keyframes float-around {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+            100% { transform: translateY(15px) rotate(-10deg); }
+        }
+
+        /* NAVBAR TỐI GIẢN */
+        .navbar { 
+            display: flex; justify-content: center; align-items: center; 
+            padding: 20px 0; position: sticky; top: 0; z-index: 100;
+            background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(219, 112, 147, 0.15);
+        }
+        .nav-links { display: flex; gap: 45px; list-style: none; }
+        .nav-links a {
+            font-family: 'Lora', serif; font-size: 18px; font-weight: 600; font-style: italic;
+            color: var(--text-muted); text-decoration: none; transition: var(--transition);
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-light); transform: translateY(-2px); }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+
+        /* HERO SECTION - KÝ SỰ BẢN THÂN GIỐNG ẢNH BẢN MẪU */
+        .hero { 
+            display: flex; align-items: center; gap: 80px; min-height: 70vh; padding-bottom: 40px;
+        }
+        
+        /* Cụm Avatar hình tròn với viền đứt nét */
+        .hero-visual { 
+            flex: 0.9; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            position: relative;
+            width: 400px;
+            height: 400px;
+        }
+        
+        .avatar-circle {
+            width: 280px; height: 280px; position: relative; z-index: 2;
+            background: url('avatar.jpg') center/cover no-repeat; /* Đổi thành avatar.jpg theo thư mục */
+            background-color: #FFF; /* Màu nền dự phòng nếu không tải được ảnh */
+            border-radius: 50%;
+            border: 8px solid #FFF;
+            box-shadow: var(--shadow-float);
+        }
+        
+        .leaf-ring {
+            position: absolute; 
+            width: 360px; height: 360px;
+            border: 2px dashed #E5B2C6; /* Màu hồng nhạt cho đường đứt nét */
+            border-radius: 50%; 
+            z-index: 1;
+            animation: spin 40s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .hero-text { flex: 1.2; }
+        .hero-text .subtitle { 
+            font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 800; 
+            color: var(--accent-light); text-transform: uppercase; letter-spacing: 3px; 
+            margin-bottom: 15px; display: block;
+        }
+        .hero-text h1 { 
+            font-family: 'Lora', serif; font-size: 54px; color: var(--accent-green); 
+            line-height: 1.1; margin-bottom: 25px; font-weight: 700;
+        }
+        .hero-text p { 
+            font-size: 16px; color: var(--text-dark); margin-bottom: 20px; 
+            text-align: justify; font-weight: 500; line-height: 1.9;
+        }
+        
+        .hobbies { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+        .hobby-tag { 
+            background: #FFF; color: var(--accent-light); padding: 10px 22px; 
+            border-radius: 30px; font-size: 14px; font-weight: 700; 
+            box-shadow: var(--shadow-float); display: flex; align-items: center; gap: 8px;
+            transition: var(--transition);
+        }
+        .hobby-tag:hover {
+            transform: translateY(-3px); box-shadow: var(--shadow-hover);
+        }
+
+        /* BẢNG THÀNH TÍCH / ĐỊNH HƯỚNG TƯƠNG LAI */
+        .achievement-banner {
+            background: linear-gradient(135deg, #FFF, var(--bg-soft));
+            border-radius: 24px; padding: 35px 50px; margin-bottom: 80px;
+            box-shadow: var(--shadow-float); border: 1px solid rgba(219, 112, 147, 0.15);
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .achieve-text h3 { 
+            font-family: 'Lora', serif; font-size: 32px; color: var(--accent-green); 
+            margin-bottom: 5px; font-style: italic;
+        }
+        .achieve-text p { color: var(--text-muted); font-size: 15px; font-weight: 500;}
+        .achieve-badges { display: flex; gap: 20px; }
+        .badge {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: #FFF; width: 130px; height: 130px; border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(219, 112, 147, 0.15); border: 2px solid var(--accent-light);
+            text-align: center; padding: 15px;
+        }
+        .badge i { font-size: 26px; margin-bottom: 5px;}
+        .badge span { font-size: 12px; font-weight: 700; color: var(--accent-green); line-height: 1.3;}
+
+        /* BỐ CỤC DỰ ÁN */
+        .section-title { text-align: center; margin-bottom: 60px; margin-top: 40px;}
+        .section-title h2 { 
+            font-family: 'Lora', serif; font-size: 42px; color: var(--accent-green); font-weight: 700;
+        }
+        .section-title p { 
+            font-size: 15px; color: var(--text-muted); font-weight: 500; 
+            margin-top: 10px;
+        }
+
+        .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-bottom: 80px; }
+        .project-card:nth-child(even) { transform: translateY(50px); }
+        
+        .project-card {
+            background: var(--surface-white); padding: 40px; border-radius: 30px;
+            box-shadow: var(--shadow-float); transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.8); cursor: pointer; position: relative;
+            overflow: hidden;
+        }
+        .project-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 6px; height: 100%;
+            background: linear-gradient(to bottom, var(--accent-light), var(--accent-green));
+            opacity: 0; transition: var(--transition);
+        }
+        .project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-hover); }
+        .project-card:nth-child(even):hover { transform: translateY(40px); } 
+        .project-card:hover::before { opacity: 1; }
+
+        .proj-week { 
+            font-family: 'Lora', serif; font-size: 20px; font-style: italic; 
+            color: var(--accent-light); margin-bottom: 10px;
+        }
+        .proj-title { 
+            font-size: 20px; font-weight: 700; color: var(--accent-green); 
+            margin-bottom: 15px; line-height: 1.4;
+        }
+        .proj-desc { font-size: 15px; color: var(--text-dark); margin-bottom: 20px;}
+        .proj-read { 
+            font-size: 13px; font-weight: 700; color: var(--accent-light); 
+            text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 5px;
+        }
+        .project-card:hover .proj-read { gap: 10px; color: var(--accent-green); }
+
+        /* PHẦN LƯU TRỮ (MINH CHỨNG) ĐƯỢC LÀM LẠI GIỐNG ẢNH MẪU */
+        .library-section { 
+            background: var(--bg-mint-light); /* Màu xanh nhạt */
+            padding: 70px 50px; 
+            border-radius: 40px;
+            margin-top: 100px; 
+            margin-bottom: 60px; 
+        }
+        .library-section .section-title h2 { color: var(--accent-green); }
+        .library-section .section-title h2 span { font-style: italic; color: var(--accent-green-bright); }
+        
+        .library-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 25px; 
+            margin-top: 50px;
+        }
+        .file-pill {
+            background: #FFF; 
+            padding: 20px 30px;
+            border-radius: 50px; 
+            display: flex; 
+            align-items: center; 
+            gap: 20px;
+            text-decoration: none; 
+            box-shadow: var(--shadow-card); 
+            transition: var(--transition);
+        }
+        .file-pill:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .file-icon { 
+            font-size: 24px; 
+            background: rgba(83, 117, 98, 0.05); /* Nền tròn mờ mờ cho icon */
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+        }
+        
+        .file-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .file-sub {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-green-bright);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 3px;
+        }
+        .file-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* TỔNG KẾT NHẸ NHÀNG */
+        .conclusion { 
+            background: var(--surface-white); border-radius: 40px; padding: 60px; 
+            margin-top: 80px; text-align: center; box-shadow: var(--shadow-float);
+            position: relative; overflow: hidden; border: 1px solid #FFF;
+        }
+        .conclusion::before {
+            content: '“'; position: absolute; top: 20px; left: 40px; font-family: 'Lora', serif;
+            font-size: 120px; color: rgba(219, 112, 147, 0.15); line-height: 1;
+        }
+        .conclusion h3 { 
+            font-family: 'Lora', serif; font-size: 36px; color: var(--accent-green); 
+            margin-bottom: 25px; font-style: italic;
+        }
+        .conclusion p { 
+            font-size: 16px; color: var(--text-dark); max-width: 800px; 
+            margin: 0 auto 15px auto; text-align: justify; font-weight: 500;
+        }
+
+        /* ANIMATION TRỒI LÊN */
+        .fade-up {
+            opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; 
+        }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* MODAL - CUỐN NHẬT KÝ MỞ RA */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; 
+            background-color: rgba(42, 75, 60, 0.7); backdrop-filter: blur(8px); 
+        }
+        .modal-content { 
+            background: #FFF; margin: 5% auto; padding: 60px; border-radius: 30px; width: 90%; max-width: 750px; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15); position: relative; animation: slideUp 0.5s ease-out; 
+            max-height: 85vh; overflow-y: auto;
+        }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        .close-btn {
+            position: absolute; right: 25px; top: 25px; width: 40px; height: 40px;
+            background: var(--bg-leaf); border-radius: 50%; display: flex; align-items: center; justify-content: center; 
+            font-size: 18px; color: var(--accent-light); cursor: pointer; border: none; transition: var(--transition);
+        }
+        .close-btn:hover { background: var(--accent-light); color: #FFF; transform: rotate(90deg); }
+
+        .modal-sub {
+            font-size: 13px; color: var(--accent-light); font-weight: 700; text-transform: uppercase; 
+            letter-spacing: 2px; margin-bottom: 10px;
+        }
+        .modal-title {
+            font-family: 'Lora', serif; font-size: 34px; color: var(--accent-green); 
+            margin-bottom: 20px; font-weight: 700; line-height: 1.2;
+        }
+        .modal-context { 
+            font-size: 15px; color: var(--text-muted); margin-bottom: 35px; padding-bottom: 20px; 
+            border-bottom: 1px dashed var(--accent-light); font-weight: 600;
+        }
+        
+        .log-section { margin-bottom: 25px; }
+        .log-section h4 { font-size: 16px; color: var(--accent-light); margin-bottom: 15px; font-weight: 700;}
+        .log-list { list-style: none; }
+        .log-list li {
+            position: relative; padding-left: 25px; margin-bottom: 12px; font-size: 15px;
+            color: var(--text-dark); line-height: 1.7; font-weight: 500;
+        }
+        .log-list li::before { 
+            content: '🌸'; position: absolute; left: 0; color: var(--accent-light); font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-visual { width: 300px; height: 300px; }
+            .avatar-circle { width: 220px; height: 220px; }
+            .leaf-ring { width: 280px; height: 280px; }
+            .hobbies { justify-content: center; }
+            .achievement-banner { flex-direction: column; gap: 30px; text-align: center; }
+            .project-grid { grid-template-columns: 1fr; gap: 30px; }
+            .project-card:nth-child(even), .project-card:nth-child(even):hover { transform: translateY(0); }
+            .library-grid { grid-template-columns: 1fr; }
+            .library-section { padding: 50px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- DECOR HOA LÁ CHIM BAY LƯỢN -->
+    <div class="decor-item" style="top: 15%; left: 5%; font-size: 35px; animation-duration: 18s;">🌸</div>
+    <div class="decor-item" style="top: 70%; left: 8%; font-size: 40px; animation-duration: 22s; animation-delay: -3s;">🍃</div>
+    <div class="decor-item" style="top: 25%; right: 10%; font-size: 30px; animation-duration: 15s; animation-delay: -5s;">🕊️</div>
+    <div class="decor-item" style="top: 80%; right: 5%; font-size: 45px; animation-duration: 25s; animation-delay: -8s;">🌺</div>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#hero" class="active">Câu Chuyện</a></li>
+            <li><a href="#journey">Nhật Ký</a></li>
+            <li><a href="#library">Lưu Trữ</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <!-- HERO SECTION ĐÃ ĐƯỢC CẬP NHẬT THEO ẢNH MẪU -->
+        <section id="hero" class="hero fade-up">
+            <div class="hero-visual">
+                <div class="leaf-ring"></div>
+                <div class="avatar-circle"></div>
+            </div>
+            <div class="hero-text">
+                <span class="subtitle">Sinh viên Kinh tế Phát triển</span>
+                <h1>Lê Bảo Nhi</h1>
+                <p>
+                    Xin chào thầy cô và các bạn! Mình tên là Lê Bảo Nhi (MSV: 25050710). Hiện tại, mình đang là sinh viên theo học chuyên ngành Kinh tế phát triển thuộc Trường Đại học Kinh Tế - ĐHQGHN. 
+                </p>
+                <p>
+                    Lựa chọn ngành học này đối với mình là một cơ duyên lớn, nơi mình được tiếp cận với tư duy logic, cách nền kinh tế vận hành vĩ mô và những mô hình phát triển bền vững trong tương lai. Bên cạnh việc học, mình luôn dành thời gian để khám phá và nuông chiều cảm xúc cá nhân.
+                </p>
+                <div class="hobbies">
+                    <span class="hobby-tag">🍲 Lẩu Haidilao</span>
+                    <span class="hobby-tag">🧋 Trà sữa KOI Thé</span>
+                    <span class="hobby-tag">🎁 Pop Mart Blind box</span>
+                    <span class="hobby-tag">✈️ Du lịch khám phá</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BẢNG THÀNH TÍCH / ĐỊNH HƯỚNG TƯƠNG LAI -->
+        <div class="achievement-banner fade-up">
+            <div class="achieve-text">
+                <h3>Khát Vọng Thương Trường</h3>
+                <p>Nhờ nền tảng tư duy phân tích thị trường bài bản, mình đặt mục tiêu dài hạn là dấn thân vào con đường kinh doanh tự do, tự tay xây dựng và vận hành một mô hình kinh doanh mang lại giá trị thực.</p>
+            </div>
+            <div class="achieve-badges">
+                <div class="badge">
+                    <i>💡</i>
+                    <span>Tư duy nhạy bén<br>Kinh tế số</span>
+                </div>
+                <div class="badge">
+                    <i>💼</i>
+                    <span>Kinh doanh tự do<br>Khởi nghiệp</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- JOURNEY - DẠNG LƯỚI SO LE MỀM MẠI -->
+        <section id="journey">
+            <div class="section-title fade-up">
+                <h2>Hành Trình Tri Thức</h2>
+                <p>Từng bước làm chủ công nghệ số</p>
+            </div>
+            
+            <div class="project-grid">
+                
+                <div class="project-card fade-up" onclick="openModal('w1')">
+                    <div class="proj-week">Tuần 1</div>
+                    <h3 class="proj-title">Không gian số ngăn nắp</h3>
+                    <p class="proj-desc">Tổ chức và quản lý cây thư mục hệ thống khoa học, tạo nền tảng vững chắc cho một tâm trí làm việc sáng tạo.</p>
+                    <span class="proj-read">Lật giở trang nhật ký ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" onclick="openModal('w2')">
+                    <div class="proj-week">Tuần 2</div>
+                    <h3 class="proj-title">Thẩm định nguồn tri thức</h3>
+                    <p class="proj-desc">Nghiên cứu ứng dụng trí tuệ nhân tạo trong giáo dục. Phát triển kỹ năng tìm kiếm và đánh giá tài liệu.</p>
+                    <span class="proj-read">Lật giở trang nhật ký ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" onclick="openModal('w3')">
+                    <div class="proj-week">Tuần 3</div>
+                    <h3 class="proj-title">Nghệ thuật Prompting</h3>
+                    <p class="proj-desc">Làm chủ ngôn ngữ giao tiếp với AI. Xây dựng cấu trúc câu lệnh đa tầng để tóm tắt văn hóa và giải thích khái niệm.</p>
+                    <span class="proj-read">Lật giở trang nhật ký ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" onclick="openModal('w4')">
+                    <div class="proj-week">Tuần 4</div>
+                    <h3 class="proj-title">Giai điệu kết nối đồng đội</h3>
+                    <p class="proj-desc">Phối hợp nhịp nhàng trong dự án nhóm. Sử dụng thành thạo Google Docs, Drive và Discord để quản lý và chia sẻ tiến độ.</p>
+                    <span class="proj-read">Lật giở trang nhật ký ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" onclick="openModal('w5')">
+                    <div class="proj-week">Tuần 5</div>
+                    <h3 class="proj-title">Thăng hoa cùng thị giác</h3>
+                    <p class="proj-desc">Khám phá hệ sinh thái AI tạo sinh. Dùng ChatGPT, DALL-E và Canva để thiết kế Infographic về sự thay đổi phương pháp học tập.</p>
+                    <span class="proj-read">Lật giở trang nhật ký ⟶</span>
+                </div>
+
+                <div class="project-card fade-up" onclick="openModal('w6')">
+                    <div class="proj-week">Tuần 6</div>
+                    <h3 class="proj-title">Đạo đức & Sự liêm chính</h3>
+                    <p class="proj-desc">Thấu hiểu ranh giới của công nghệ. Xây dựng bài luận về trách nhiệm sử dụng AI trong môi trường giáo dục đại học.</p>
+                    <span class="proj-read">Lật giở trang nhật ký ⟶</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KHO LƯU TRỮ (MINH CHỨNG) ĐƯỢC LÀM LẠI THEO ẢNH MẪU -->
+        <section id="library" class="library-section fade-up">
+            <div class="section-title">
+                <h2>Lưu giữ <span>Dấu ấn</span></h2>
+                <p>Những minh chứng nhỏ xinh đúc kết lại từng chặng đường mình đã đi qua.</p>
+            </div>
+            
+            <div class="library-grid">
+                <!-- Tuần 1 -->
+                <a href="BÀI_TẬP_TUẦN_1.pdf" target="_blank" class="file-pill">
+                    <div class="file-icon">📁</div>
+                    <div class="file-info">
+                        <span class="file-sub">Minh chứng Tuần 1</span>
+                        <span class="file-name">Báo cáo Quản lý Hệ thống</span>
+                    </div>
+                </a>
+                
+                <!-- Tuần 2 -->
+                <a href="BÀI_TẬP_TUẦN_2.pdf" target="_blank" class="file-pill">
+                    <div class="file-icon">🔍</div>
+                    <div class="file-info">
+                        <span class="file-sub">Minh chứng Tuần 2</span>
+                        <span class="file-name">Báo cáo Đánh giá Thông tin</span>
+                    </div>
+                </a>
+                
+                <!-- Tuần 3 -->
+                <a href="BÀI_TẬP_TUẦN_3.pdf" target="_blank" class="file-pill">
+                    <div class="file-icon">💬</div>
+                    <div class="file-info">
+                        <span class="file-sub">Minh chứng Tuần 3</span>
+                        <span class="file-name">Báo cáo Kỹ năng Prompt</span>
+                    </div>
+                </a>
+                
+                <!-- Tuần 4 -->
+                <a href="BÀI_TẬP_TUẦN_4.pdf" target="_blank" class="file-pill">
+                    <div class="file-icon">🤝</div>
+                    <div class="file-info">
+                        <span class="file-sub">Minh chứng Tuần 4</span>
+                        <span class="file-name">Báo cáo Hợp tác trực tuyến</span>
+                    </div>
+                </a>
+                
+                <!-- Tuần 5 -->
+                <a href="BÀI_TẬP_TUẦN_5.pdf" target="_blank" class="file-pill">
+                    <div class="file-icon">✨</div>
+                    <div class="file-info">
+                        <span class="file-sub">Minh chứng Tuần 5</span>
+                        <span class="file-name">Báo cáo Công cụ AI Tạo sinh</span>
+                    </div>
+                </a>
+                
+                <!-- Tuần 6 -->
+                <a href="BÀI_TẬP_TUẦN_6.pdf" target="_blank" class="file-pill">
+                    <div class="file-icon">⚖️</div>
+                    <div class="file-info">
+                        <span class="file-sub">Minh chứng Tuần 6</span>
+                        <span class="file-name">Báo cáo Đạo đức Học thuật</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- TỔNG KẾT NHẸ NHÀNG -->
+        <section class="conclusion fade-up">
+            <h3>Chiếc Chìa Khóa Vĩ Mô</h3>
+            <p>Đối với mình, môn Công nghệ số không chỉ là một môn học lý thuyết hay kỹ thuật khô khan, mà chính là chiếc chìa khóa vĩ mô trong kỷ nguyên mới. Là một sinh viên ngành Kinh tế phát triển, mình nhận thấy công nghệ số là công cụ đắc lực giúp tối ưu hóa tư duy phân tích, xử lý dữ liệu thị trường và hiện thực hóa các ý tưởng khởi nghiệp một cách hiệu quả nhất.</p>
+            <p>Với nền tảng vững chắc về tư duy chiến lược phát triển bền vững và sự nhạy bén của thời đại số, Bảo Nhi đã sẵn sàng để thích ứng, đón đầu các xu hướng mới và tự tin xây dựng sự nghiệp riêng mang đậm dấu ấn cá nhân trong tương lai.</p>
+        </section>
+
+    </main>
+
+    <!-- MODAL NHẬT KÝ MỞ RA -->
+    <div id="logModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <p id="modal-subtitle" class="modal-sub"></p>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p class="modal-context"><span id="modal-context"></span></p>
+            <div id="modal-logs"></div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Navbar Active 
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId.startsWith('#')) {
+                    document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+                    this.classList.add('active');
+                    window.scrollTo({
+                        top: document.querySelector(targetId).offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Hiệu ứng Fade-up
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const appearObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+        fadeElements.forEach(el => appearObserver.observe(el));
+
+        // Dữ liệu Modal
+        const logsData = {
+            'w1': {
+                subtitle: "GHI CHÉP TUẦN 1", title: "Không gian số ngăn nắp", context: "Mục tiêu: Tổ chức và làm chủ dữ liệu máy tính cá nhân.",
+                logs: [
+                    { type: 'Quá trình thực hiện', items: [
+                        "Thực hành mở File Explorer, khởi tạo hệ thống thư mục ThucHanh_LeBaoNhi một cách gọn gàng.", 
+                        "Sử dụng thuần thục các thao tác tạo tệp văn bản GhiChu.txt và đổi tên tệp tin an toàn.", 
+                        "Thực hiện các luồng di chuyển dữ liệu (Cut/Copy/Paste) vào thư mục con TaiLieu.",
+                        "Dọn dẹp hệ thống bằng cách xóa tệp vào thùng rác và khôi phục dữ liệu khi cần thiết."
+                    ]}
+                ]
+            },
+            'w2': {
+                subtitle: "GHI CHÉP TUẦN 2", title: "Thẩm định nguồn tri thức", context: "Đề tài: Ảnh hưởng của mạng xã hội đến kết quả học tập của sinh viên.",
+                logs: [
+                    { type: 'Quá trình thực hiện', items: [
+                        "Tìm kiếm bài báo khoa học qua Google Scholar và thư viện với các từ khóa về Social Media.", 
+                        "Khảo sát các nguồn báo cáo internet từ tổ chức uy tín như Pew Research, UNESCO.", 
+                        "Lập bảng đánh giá độ tin cậy của 10 nguồn tài liệu dựa trên tiêu chí tác giả, phương pháp nghiên cứu."
+                    ]}
+                ]
+            },
+            'w3': {
+                subtitle: "GHI CHÉP TUẦN 3", title: "Nghệ thuật Prompting", context: "Mục tiêu: Tối ưu hóa giao tiếp với trí tuệ nhân tạo.",
+                logs: [
+                    { type: 'Quá trình thực hiện', items: [
+                        "Thực hành tạo Prompt cơ bản, cải tiến và nâng cao để tóm tắt bài báo về U23 Việt Nam.", 
+                        "Sử dụng Role Prompting yêu cầu AI đóng vai giảng viên tạo bộ câu hỏi Xác suất thống kê.", 
+                        "Rút ra 5 nguyên tắc viết lệnh hiệu quả: rõ mục tiêu, cung cấp bối cảnh, và yêu cầu cấu trúc."
+                    ]}
+                ]
+            },
+            'w4': {
+                subtitle: "GHI CHÉP TUẦN 4", title: "Giai điệu kết nối đồng đội", context: "Mục tiêu: Ứng dụng công nghệ đám mây vào làm việc nhóm.",
+                logs: [
+                    { type: 'Quá trình thực hiện', items: [
+                        "Sử dụng Trello để chia task (To do, Doing, Review, Done) và đặt deadline.", 
+                        "Phối hợp soạn thảo dự án trực tiếp trên Google Docs và quản lý thư mục Google Drive.", 
+                        "Trao đổi thông tin, phản hồi và chốt ý tưởng qua kênh chat Discord."
+                    ]}
+                ]
+            },
+            'w5': {
+                subtitle: "GHI CHÉP TUẦN 5", title: "Thăng hoa cùng thị giác", context: "Đề tài: AI đang thay đổi cuộc sống học sinh như thế nào?",
+                logs: [
+                    { type: 'Quá trình thực hiện', items: [
+                        "Dùng ChatGPT để lên dàn ý 10 slide ngắn gọn và dễ hiểu.", 
+                        "Sử dụng công cụ thiết kế Canva AI để trực quan hóa bài thuyết trình.", 
+                        "Phân tích vai trò bổ trợ chuỗi: Nội dung (ChatGPT) -> Thiết kế (Canva)."
+                    ]}
+                ]
+            },
+            'w6': {
+                subtitle: "GHI CHÉP TUẦN 6", title: "Đạo đức & Sự liêm chính", context: "Đề tài: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu.",
+                logs: [
+                    { type: 'Quá trình thực hiện', items: [
+                        "Nghiên cứu chính sách quản lý liêm chính học thuật của trường UEB - VNU.", 
+                        "Thiết kế Infographic về quy trình 3 bước an toàn: Gõ lệnh - Kiểm chứng - Khai báo.", 
+                        "Tự xây dựng bộ quy tắc cá nhân 5C-H (Chủ động, Cảnh giác, Công khai, Chỉnh sửa sâu, Chừng mực, Học hỏi)."
+                    ]}
+                ]
+            }
+        };
+
+        const modal = document.getElementById("logModal");
+        function openModal(weekKey) {
+            const data = logsData[weekKey];
+            if(data) {
+                document.getElementById("modal-subtitle").innerText = data.subtitle;
+                document.getElementById("modal-title").innerText = data.title;
+                document.getElementById("modal-context").innerText = data.context;
+                
+                const logsContainer = document.getElementById("modal-logs");
+                logsContainer.innerHTML = ""; 
+                
+                data.logs.forEach(section => {
+                    const secDiv = document.createElement("div");
+                    secDiv.className = "log-section";
+                    
+                    const secTitle = document.createElement("h4");
+                    secTitle.innerText = "✧ " + section.type;
+                    secDiv.appendChild(secTitle);
+                    
+                    const ul = document.createElement("ul");
+                    ul.className = "log-list";
+                    section.items.forEach(item => {
+                        const li = document.createElement("li");
+                        li.innerHTML = item;
+                        ul.appendChild(li);
+                    });
+                    
+                    secDiv.appendChild(ul);
+                    logsContainer.appendChild(secDiv);
+                });
+
+                modal.style.display = "block";
+                document.body.style.overflow = "hidden";
+            }
+        }
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+        window.onclick = function(e) { if (e.target == modal) closeModal(); }
+    </script>
+</body>
+</html>
